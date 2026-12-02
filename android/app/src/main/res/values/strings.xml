@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">VELLARO</string>
+    <string name="title_activity_main">VELLARO</string>
+    <string name="package_name">com.vellaro.app</string>
+    <string name="custom_url_scheme">com.vellaro.app</string>
+</resources>

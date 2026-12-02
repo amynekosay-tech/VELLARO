@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101014">
+  <title>VELLARO</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #101014;
+      color: #f5f2fa;
+      font-family: Arial, sans-serif;
+    }
+    header {
+      height: 65px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      border-bottom: 1px solid #29252f;
+    }
+    .brand { font-size: 23px; font-weight: 900; letter-spacing: 2px; }
+    .brand span { color: #a66aff; }
+    .menu { color: #c5b5d9; font-size: 23px; }
+    main {
+      max-width: 760px;
+      margin: auto;
+      padding: 35px 18px 130px;
+    }
+    .welcome { text-align: center; margin-top: 55px; }
+    .logo {
+      width: 76px; height: 76px; margin: auto auto 22px;
+      border: 2px solid #8e4be9; border-radius: 25px;
+      display: grid; place-items: center;
+      color: #c39aff; font-size: 43px; font-weight: bold;
+      box-shadow: 0 0 30px #813de744;
+    }
+    h1 { font-size: 29px; margin: 10px 0; }
+    h1 span { color: #b27aff; }
+    .sub { color: #9993a4; line-height: 1.8; }
+    .tools {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 12px; margin-top: 42px;
+    }
+    .tool {
+      background: #19171f; border: 1px solid #302a39;
+      padding: 18px 14px; border-radius: 17px;
+    }
+    .tool b { display: block; margin: 8px 0; }
+    .tool small { color: #9993a4; }
+    .symbol { color: #b27aff; font-size: 23px; }
+    .composer {
+      position: fixed; bottom: 18px; left: 0; right: 0;
+      max-width: 720px; margin: auto; padding: 0 14px;
+    }
+    .inputbox {
+      background: #201c27; border: 1px solid #49365f;
+      border-radius: 20px; padding: 13px;
+      box-shadow: 0 8px 35px #0008;
+    }
+    textarea {
+      width: 100%; background: transparent; border: 0;
+      outline: 0; color: white; resize: none;
+      font-size: 16px; min-height: 45px;
+    }
+    .bottom { display: flex; justify-content: space-between; align-items: center; }
+    button {
+      border: 0; border-radius: 13px; padding: 10px 17px;
+      background: #9250e8; color: white; font-weight: bold;
+    }
+    .muted { color: #92899e; font-size: 12px; text-align: center; margin-top: 9px; }
+    #messages { display: none; margin-top: 25px; line-height: 1.8; }
+    .msg { padding: 15px; border-radius: 15px; margin: 12px 0; background: #201c27; }
+    @media(max-width:420px) { h1 {font-size:25px;} .tools {gap:9px;} }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="menu">☰</div>
+    <div class="brand">VELLARO<span>.</span></div>
+    <div class="menu">＋</div>
+  </header>
+  <main>
+    <section class="welcome" id="welcome">
+      <div class="logo">V</div>
+      <h1>أهلاً بك في <span>VELLARO</span></h1>
+      <p class="sub">مساعدك الذكي للإبداع والتعلّم والعمل.<br>بماذا يمكنني مساعدتك اليوم؟</p>
+    </section>
+    <section class="tools" id="tools">
+      <div class="tool"><div class="symbol">✧</div><b>إنشاء الأفكار</b><small>اكتشف أفكاراً جديدة</small></div>
+      <div class="tool"><div class="symbol">⌘</div><b>البرمجة</b><small>اكتب وحلّل الأكواد</small></div>
+      <div class="tool"><div class="symbol">▧</div><b>الملفات</b><small>تحليل المستندات وPDF</small></div>
+      <div class="tool"><div class="symbol">◎</div><b>الكتابة</b><small>اكتب وصحّح وترجم</small></div>
+    </section>
+    <section id="messages"></section>
+  </main>
+  <div class="composer">
+    <div class="inputbox">
+      <textarea id="prompt" placeholder="اكتب رسالتك إلى VELLARO..."></textarea>
+      <div class="bottom">
+        <span style="color:#b9a7ce">＋　⌁　◉</span>
+        <button onclick="sendMessage()">إرسال ↑</button>
+      </div>
+    </div>
+    <div class="muted">VELLARO قد يخطئ أحياناً، تحقق من المعلومات المهمة.</div>
+  </div>
+  <script>
+    function sendMessage() {
+      const input = document.getElementById('prompt');
+      const value = input.value.trim();
+      if (!value) return;
+      document.getElementById('welcome').style.display = 'none';
+      document.getElementById('tools').style.display = 'none';
+      const area = document.getElementById('messages');
+      area.style.display = 'block';
+      area.innerHTML += '<div class="msg"><b>أنت</b><br>' +
+        value.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])) +
+        '</div><div class="msg"><b style="color:#b27aff">VELLARO</b><br>وصلت رسالتك! محرك الذكاء الاصطناعي سنربطه في المرحلة القادمة.</div>';
+      input.value = '';
+    }
+  </script>
+</body>
+</html>
