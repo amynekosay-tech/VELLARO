@@ -107,18 +107,64 @@
     <div class="muted">VELLARO قد يخطئ أحياناً، تحقق من المعلومات المهمة.</div>
   </div>
   <script>
-    function sendMessage() {
+    const chatHistory = [];
+
+    function addMessage(name, content, isAI = false) {
+      const area = document.getElementById('messages');
+      const box = document.createElement('div');
+      box.className = 'msg';
+
+      const title = document.createElement('b');
+      title.textContent = name;
+      if (isAI) title.style.color = '#b27aff';
+
+      const body = document.createElement('div');
+      body.style.whiteSpace = 'pre-wrap';
+      body.textContent = content;
+
+      box.append(title, document.createElement('br'), body);
+      area.appendChild(box);
+      window.scrollTo(0, document.body.scrollHeight);
+      return box;
+    }
+
+    async function sendMessage() {
       const input = document.getElementById('prompt');
       const value = input.value.trim();
       if (!value) return;
+
       document.getElementById('welcome').style.display = 'none';
       document.getElementById('tools').style.display = 'none';
+
       const area = document.getElementById('messages');
       area.style.display = 'block';
-      area.innerHTML += '<div class="msg"><b>أنت</b><br>' +
-        value.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])) +
-        '</div><div class="msg"><b style="color:#b27aff">VELLARO</b><br>وصلت رسالتك! محرك الذكاء الاصطناعي سنربطه في المرحلة القادمة.</div>';
+
+      addMessage('أنت', value);
       input.value = '';
+
+      const loading = addMessage('VELLARO', 'يفكر الآن... ', true);
+
+      try {
+        const response = await fetch('http://127.0.0.1:3000/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            message: value,
+            history: chatHistory
+          })
+        });
+
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || 'حدث خطأ في الاتصال');
+
+        loading.lastChild.textContent = data.reply || 'لم تصل إجابة.';
+        chatHistory.push(
+          { role: 'user', content: value },
+          { role: 'assistant', content: data.reply }
+        );
+      } catch (error) {
+        loading.lastChild.textContent = 'تعذر الاتصال: ' + error.message;
+      }
     }
   </script>
 </body>
