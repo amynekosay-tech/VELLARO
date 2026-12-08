@@ -4,3 +4,12 @@ android/.gradle/
 android/local.properties
 *.jks
 *.keystore
+
+# Local logs, backups and test files
+*.log
+*.backup*
+*.before-*
+/backups/
+/test-media/
+/vellaro-auth-check.js
+/vellaro-check.js
