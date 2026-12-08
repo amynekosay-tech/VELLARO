@@ -159,7 +159,7 @@ app.post('/api/chat', async (req, res) => {
     if (!response.ok) {
       console.error('AI provider error:', response.status, JSON.stringify(data.error || data));
       return res.status(502).json({
-        error: 'تعذر الحصول على إجابة من محرك الذكاء الاصطناعي. حاول مجدداً.'
+        error: 'تعذر الحصول على إجابة من محرك الذكاء الاصطناعي. حاول مجدداً.', provider_status: response.status, provider_details: JSON.stringify(data.error || {}).slice(0, 1000)
       });
     }
 
